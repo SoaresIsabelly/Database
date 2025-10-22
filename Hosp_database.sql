@@ -23,7 +23,7 @@ REATE TABLE `Consulta` (
   FOREIGN KEY (`id_medico`)
       REFERENCES `Medico`(`id_medico`),
   FOREIGN KEY (`id_paciente`)
-      REFERENCES `Paciente`(`id_paciente`), -- CORRIGIDO: Referencia ID do Paciente
+      REFERENCES `Paciente`(`id_paciente`), 
   FOREIGN KEY (`id_especialidade_buscada`)
       REFERENCES `Especialidade`(`id_especialidade`)
 ) ENGINE=INNODB;
@@ -44,7 +44,7 @@ CREATE TABLE `Receita_item` (
 -- 9. Tabela Tipo_quarto
 CREATE TABLE `Tipo_quarto` (
   `id_tipo` INT PRIMARY KEY,
-  `descricao` VARCHAR(100), -- CORRIGIDO: Nome do campo
+  `descricao` VARCHAR(100), 
   `valor_diaria` DECIMAL(10, 2)
 ) ENGINE=INNODB;
 
@@ -53,7 +53,7 @@ CREATE TABLE `Quarto` (
   `id_quarto` INT PRIMARY KEY,
   `numero` VARCHAR(10),
   `id_tipo` INT,
-  FOREIGN KEY (`id_tipo`) -- CORRIGIDO: Referencia o tipo de quarto
+  FOREIGN KEY (`id_tipo`) 
       REFERENCES `Tipo_quarto`(`id_tipo`)
 ) ENGINE=INNODB;
 
